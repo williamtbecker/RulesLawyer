@@ -1,0 +1,57 @@
+{
+  "_readme": [
+    "book_config.json — controls what gets ingested from each PDF.",
+    "Keys must exactly match your PDF filenames in the data/ folder.",
+    "Re-run ingest.py after any changes here.",
+    "",
+    "skip_page_ranges : [[first, last], ...] page numbers to skip (1-indexed, inclusive).",
+    "                   Use this for front matter, fiction intros, appendices, indexes.",
+    "skip_if_contains : Drop any chunk containing these strings (case-insensitive).",
+    "                   Use this for inline flavor text headers or story bylines.",
+    "weight           : Authority multiplier used at query time (0.0-1.0).",
+    "                   Higher = preferred when sources conflict.",
+    "tier_label       : Human-readable label shown in verbose output."
+  ],
+
+  "total_warfare.pdf": {
+    "weight": 1.0,
+    "tier_label": "Core Rulebook",
+    "skip_page_ranges": [[1, 12]],
+    "skip_if_contains": ["* * *", "battlecorps fiction"]
+  },
+
+  "battlemech_manual.pdf": {
+    "weight": 1.0,
+    "tier_label": "Core Rulebook",
+    "skip_page_ranges": [[1, 8]],
+    "skip_if_contains": []
+  },
+
+  "mercenaries.pdf": {
+    "weight": 0.85,
+    "tier_label": "Official Supplement",
+    "skip_page_ranges": [[1, 10]],
+    "skip_if_contains": []
+  },
+
+  "tactical_operations.pdf": {
+    "weight": 0.85,
+    "tier_label": "Official Supplement",
+    "skip_page_ranges": [[1, 10]],
+    "skip_if_contains": []
+  },
+
+  "strategic_operations.pdf": {
+    "weight": 0.70,
+    "tier_label": "Advanced Rules",
+    "skip_page_ranges": [[1, 10]],
+    "skip_if_contains": []
+  },
+
+  "_defaults": {
+    "weight": 0.75,
+    "tier_label": "Rulebook",
+    "skip_page_ranges": [],
+    "skip_if_contains": []
+  }
+}

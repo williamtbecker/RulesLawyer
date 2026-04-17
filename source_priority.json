@@ -1,0 +1,58 @@
+{
+  "_comment": "Controls how much each rulebook is weighted during retrieval and conflict resolution.",
+
+  "_tiers": {
+    "1": "Primary authority — retrieve the most chunks from these, LLM defers to them in conflicts",
+    "2": "Standard rules — full weight, used when tier 1 doesn't cover the topic",
+    "3": "Supplemental — retrieved less aggressively, only cited when directly relevant",
+    "4": "Low priority — fan supplements, older editions being phased out, etc."
+  },
+
+  "sources": [
+    {
+      "filename": "total_warfare.pdf",
+      "display_name": "Total Warfare",
+      "tier": 1,
+      "note": "Core rulebook — highest authority for standard play"
+    },
+    {
+      "filename": "battlemech_manual.pdf",
+      "display_name": "BattleMech Manual",
+      "tier": 1,
+      "note": "Definitive mech construction and combat reference"
+    },
+    {
+      "filename": "mercenaries.pdf",
+      "display_name": "Mercenaries",
+      "tier": 2,
+      "note": "Campaign and mercenary unit rules"
+    },
+    {
+      "filename": "tacops.pdf",
+      "display_name": "Tactical Operations",
+      "tier": 2,
+      "note": "Advanced rules — authoritative for topics it covers"
+    },
+    {
+      "filename": "stratops.pdf",
+      "display_name": "Strategic Operations",
+      "tier": 3,
+      "note": "Strategic-scale rules, less relevant for individual battles"
+    },
+    {
+      "filename": "alpha_strike.pdf",
+      "display_name": "Alpha Strike",
+      "tier": 3,
+      "note": "Simplified ruleset — lower priority when TW/BMM cover the same topic"
+    }
+  ],
+
+  "retrieval": {
+    "_comment": "How many chunks to fetch per tier per query. Total chunks sent to LLM = sum of all tiers.",
+    "tier_1_chunks": 4,
+    "tier_2_chunks": 2,
+    "tier_3_chunks": 1,
+    "tier_4_chunks": 1,
+    "untiered_chunks": 2
+  }
+}
